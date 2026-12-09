@@ -37,8 +37,11 @@ def manifest_problems(folder, m):
     if len({a.get("id") for a in actions}) != len(actions) or not all(a.get("id") and a.get("name") for a in actions):
         problems.append("every action needs its own id and a name")
     for setting in (s for a in actions for s in a.get("settings") or []):
-        if not setting.get("key") or not setting.get("title") or setting.get("type") not in (None, "volume"):
-            problems.append(f"setting {setting}: needs key and title; type is volume or left out")
+        if not setting.get("key") or not setting.get("title") or setting.get("type") not in (None, "app", "input", "volume"):
+            problems.append(f"setting {setting}: needs key and title; type is app, input, volume or left out")
+    for action in actions:
+        if "color" in action and not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(action["color"])):
+            problems.append(f"action {action.get('id')}: color should look like #1E7F3B")
     for host in m.get("network") or []:
         if not re.fullmatch(r"local|(\*\.)?[a-z0-9-]+(\.[a-z0-9-]+)+", host):
             problems.append(f'network: "{host}" should be a host like api.example.com, *.example.com or local')
