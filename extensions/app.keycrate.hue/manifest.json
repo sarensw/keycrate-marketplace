@@ -1,0 +1,14 @@
+{
+  "id": "app.keycrate.hue",
+  "name": "Philips Hue",
+  "version": "1.0.0",
+  "author": "KeyCrate",
+  "description": "Switch Hue rooms, zones and lights, and recall scenes. First use: press the button on your Hue Bridge, then the key.",
+  "network": ["local", "discovery.meethue.com"],
+  "actions": [
+    { "id": "toggle", "name": "Turn on or off", "symbol": "lightbulb",
+      "settings": [ { "key": "room", "title": "Room, zone or light (empty: all lights)" } ] },
+    { "id": "scene", "name": "Scene", "symbol": "paintpalette",
+      "settings": [ { "key": "scene", "title": "Scene" }, { "key": "room", "title": "Room or zone (if scene names repeat)" } ] }
+  ]
+}

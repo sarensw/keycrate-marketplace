@@ -1,0 +1,11 @@
+name: Check
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup target add wasm32-wasip1
+      - run: python3 scripts/build.py
